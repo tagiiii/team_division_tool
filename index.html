@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>チーム分けツール</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="app-header">
+            <h1>チーム分けツール</h1>
+        </header>
+
+        <main class="app-main">
+            <!-- Settings Section -->
+            <section class="settings-section">
+                <div class="team-names">
+                    <div class="input-group">
+                        <label for="team-name-a" class="team-label red">赤チーム名</label>
+                        <input type="text" id="team-name-a" value="赤チーム" placeholder="赤チーム">
+                    </div>
+                    <div class="input-group">
+                        <label for="team-name-b" class="team-label blue">青チーム名</label>
+                        <input type="text" id="team-name-b" value="青チーム" placeholder="青チーム">
+                    </div>
+                </div>
+
+                <div class="participants-input">
+                    <label for="participants-textarea">参加者リスト (1行に1名)</label>
+                    <textarea id="participants-textarea" placeholder="ここに名前を入力してください&#10;佐藤&#10;鈴木&#10;高橋&#10;..." rows="8"></textarea>
+                </div>
+            </section>
+
+            <!-- Actions Section -->
+            <section class="actions-section">
+                <button id="btn-divide" class="btn btn-primary">チーム分けする</button>
+                <div class="secondary-actions">
+                    <button id="btn-reshuffle" class="btn btn-secondary" disabled>もう一度シャッフル</button>
+                    <button id="btn-copy" class="btn btn-secondary" disabled>結果をコピー</button>
+                    <button id="btn-reset" class="btn btn-outline">リセット</button>
+                </div>
+                <div id="error-message" class="error-message" aria-live="polite"></div>
+            </section>
+
+            <!-- Results Section -->
+            <section id="results-section" class="results-section hidden">
+                <div class="team-card team-red">
+                    <h2 class="team-header">
+                        <span id="display-team-name-a">赤チーム</span>
+                        <span class="member-count" id="count-a">(0)</span>
+                    </h2>
+                    <ul id="list-a" class="member-list">
+                        <!-- Members will be injected here -->
+                    </ul>
+                </div>
+
+                <div class="team-card team-blue">
+                    <h2 class="team-header">
+                        <span id="display-team-name-b">青チーム</span>
+                        <span class="member-count" id="count-b">(0)</span>
+                    </h2>
+                    <ul id="list-b" class="member-list">
+                        <!-- Members will be injected here -->
+                    </ul>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
